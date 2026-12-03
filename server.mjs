@@ -24,7 +24,8 @@ export async function handleRequest(req, res) {
   res.setHeader('X-Frame-Options', 'DENY');
   const path = req.url.split('?')[0];
   if (path.startsWith('/api/') && path !== '/api/health') {
-    return api(req, res, new URL(req.url, 'http://' + req.headers.host));
+    const protocol = process.env.VERCEL && req.headers['x-forwarded-proto'] === 'https' ? 'https:' : 'http:';
+    return api(req, res, new URL(req.url, protocol + '//' + req.headers.host));
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405, { Allow: 'GET, HEAD' }).end();
@@ -57,6 +58,8 @@ export async function handleRequest(req, res) {
   }
   res.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found');
 }
+
+export default handleRequest;
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const port = Number(process.env.DHRUV_WEB_PORT || 4173);
