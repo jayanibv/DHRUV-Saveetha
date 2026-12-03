@@ -2,6 +2,10 @@
 
 An installable, offline-capable prototype for SIH26062. The Voyage Spine connects expedition planning, cargo, station stock and personnel response. All sample data is generated on first launch and stored locally in IndexedDB (with a localStorage fallback).
 
+## Deployed Link
+
+https://dhruv-saveetha.vercel.app/
+
 ## Run locally
 
 Service workers require localhost or HTTPS. With Node.js 22 or newer installed, run:
