@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3efe6"><meta name="description" content="DHRUV — expedition logistics, asset tracking and station readiness for India's polar missions.">
+  <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+  <title>DHRUV / Polar operations</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#base" aria-label="DHRUV Base Camp"><span class="brand-mark">D</span><span><b>DHRUV</b><small>POLAR OPERATIONS / NCPOR</small></span></a>
+      <div class="mission-switch"><span class="eyebrow">ACTIVE EXPEDITION</span><select id="missionSelect" aria-label="Active expedition"><option>Antarctic / 44th expedition</option><option>Arctic / Summer 2026</option></select></div>
+      <div class="top-actions"><button class="connection" id="connectionBtn"><span class="tide" aria-hidden="true"><i></i><i></i><i></i></span><span><b id="connectionLabel">ONLINE</b><small id="pendingLabel">0 PENDING</small></span></button><button class="icon-button" id="themeBtn" aria-label="Toggle Polar Night theme" title="Toggle theme">◐</button><button class="button small secondary" id="satelliteBtn" type="button" aria-pressed="false">SATELLITE MODE</button><button class="button small secondary" id="conflictBtn" type="button" hidden></button><button class="icon-button" id="whiteoutBtn" aria-label="Toggle Whiteout mode" title="Whiteout mode">◫</button><button class="role-pill" id="roleBtn">LOGISTICS OFFICER⌄</button></div>
+    </header>
+    <div class="route-wrap"><div class="route-caption"><span class="eyebrow">VOYAGE SPINE <span class="live-dot"></span> LIVE POSITIONS</span><span class="route-date">03 DEC 2026 <span class="mono">·</span> 14:32 IST</span></div><nav class="spine" aria-label="Expedition route and stations">
+      <button class="stop active" data-page="base"><span class="stop-dot"></span><span class="stop-name">BASE CAMP</span><small>CHENNAI PORT</small></button><span class="leg done"><i></i><small>01 / 04</small></span>
+      <button class="stop" data-page="voyage"><span class="stop-dot"></span><span class="stop-name">VOYAGE BOARD</span><small>CAPE TOWN</small></button><span class="leg moving"><i></i><small>02 / 04 · MOVING</small></span>
+      <button class="stop" data-page="crates"><span class="stop-dot"></span><span class="stop-name">CRATE LEDGER</span><small>ICE SHELF</small></button><span class="leg"><i></i><small>03 / 04</small></span>
+      <button class="stop" data-page="larder"><span class="stop-dot"></span><span class="stop-name">LARDER</span><small>MAITRI STATION</small></button><span class="leg"><i></i><small>04 / 04</small></span>
+      <button class="stop" data-page="muster"><span class="stop-dot"></span><span class="stop-name">MUSTER</span><small>BHARATI · HIMADRI</small></button>
+    </nav></div>
+    <div class="alert-strip" id="sosBanner" role="alert" hidden><strong>SIMULATED SOS · Open Muster for incident details.</strong><button class="button small" id="dismissSOS" type="button">DISMISS</button></div>
+  <main id="main" tabindex="-1"></main>
+    <footer><span>DHRUV <span class="mono">/</span> SIH26062</span><span>FIELD LOG <span id="localTime">LOCAL DATA READY</span></span><span>BUILD 0.9.4 <span class="mono">·</span> <span id="demoMode">DEMO MODE</span></span></footer>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="modal"><form method="dialog" id="modalForm"><button class="modal-x" value="cancel" aria-label="Close">×</button><div id="modalBody"></div></form></dialog>
+  <script src="/vendor/qrcode.js" defer></script>
+  <script src="/vendor/jsQR.js" defer></script>
+  <script src="/vendor/jspdf.umd.min.js" defer></script>
+  <script src="/vendor/jspdf.plugin.autotable.min.js" defer></script>
+  <script src="/app.js" defer></script>
+</body></html>

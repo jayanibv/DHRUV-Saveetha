@@ -1,0 +1,11 @@
+{
+    "scripts":  {
+                    "start":  "node --env-file-if-exists=.env server.mjs",
+                    "db:setup":  "node --env-file=.env db/manage.mjs setup",
+                    "db:seed":  "node --env-file=.env db/manage.mjs seed",
+                    "test":  "node --test smoke.test.mjs"
+                },
+    "dependencies":  {
+                         "pg":  "8.16.3"
+                     }
+}
